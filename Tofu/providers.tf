@@ -19,17 +19,50 @@ resource "terraform_data" "wait_for_ssh" {
     interpreter = ["/bin/bash", "-c"]
 
     command = <<-EOT
-      set -e
+  set -euo pipefail
 
-      for ip in ${join(" ", [for vm in values(var.VMS) : vm.ipv4_add_nic])}; do
-        echo "Waiting for SSH on $ip..."
+    TIMEOUT=1200
+    INTERVAL=3
 
-        until nc -z -w 2 "$ip" 22 >/dev/null 2>&1; do
-          sleep 3
-        done
+    check_port() {
+      local ip="$1"
+      local start=$SECONDS
+      local elapsed=0
 
-        echo "SSH available on $ip"
+      echo "[$ip] Waiting for TCP port 22..."
+
+      while (( elapsed < TIMEOUT )); do
+
+        if nc -z -w 2 "$ip" 22 >/dev/null 2>&1; then
+          elapsed=$((SECONDS - start))
+          echo "[$ip] Port 22 OPEN after $${elapsed} seconds"
+          return 0
+        fi
+
+        elapsed=$((SECONDS - start))
+        sleep "$INTERVAL"
       done
+
+      echo "[$ip] ERROR: Port 22 unavailable after $TIMEOUT seconds" >&2
+      return 1
+    }
+
+    pids=()
+
+    for ip in ${join(" ", [for vm in values(var.VMS) : vm.ipv4_add_nic])}; do
+      check_port "$ip" &
+      pids+=("$!")
+    done
+
+    result=0
+
+    for pid in "$${pids[@]}"; do
+      if ! wait "$pid"; then
+        result=1
+      fi
+    done
+
+    exit "$result"
     EOT
   }
 }

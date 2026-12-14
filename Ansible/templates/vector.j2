@@ -1,0 +1,46 @@
+
+data_dir: /var/lib/vector
+
+sources:
+  suricata_eve:
+    type: file
+    include:
+      - /var/log/suricata/eve.json
+    read_from: beginning
+
+transforms:
+  suricata_normalize:
+    type: remap
+    inputs:
+      - suricata_eve
+    source: |-
+      parsed = parse_json(.message) ?? {}
+
+      .event_type = to_string(parsed.event_type) ?? "unknown"
+      .src_ip = to_string(parsed.src_ip) ?? ""
+      .dst_ip = to_string(parsed.dst_ip) ?? ""
+      .protocol = to_string(parsed.proto) ?? ""
+      .alert_signature = to_string(parsed.alert.signature) ?? ""
+      .alert_severity = to_int(parsed.alert.severity) ?? 0
+      .suricata = parsed
+
+sinks:
+  loki_suricata:
+    type: loki
+    inputs:
+      - suricata_normalize
+
+    endpoint: http://192.168.122.101:3100
+
+    encoding:
+      codec: json
+
+    labels:
+      job: suricata
+      host: siem-sensor01
+
+    buffer:
+      type: disk
+      max_size: 268435488
+
+    out_of_order_action: accept

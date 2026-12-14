@@ -1,0 +1,42 @@
+---
+- name: Install the loki rpm from github releases
+  ansible.builtin.dnf:
+    name: https://github.com/grafana/loki/releases/download/v3.7.9/loki-3.7.9-1.x86_64.rpm
+    state: present
+    disable_gpg_check: true
+
+- name: Ensure Loki is started and enabled
+  ansible.builtin.service:
+    name: loki
+    state: started
+    enabled: true
+
+- name: Install grafana rpm from grafana website releases
+  ansible.builtin.dnf:
+    name: https://dl.grafana.com/grafana/release/13.3.0/grafana_13.3.0_40412481033_linux_amd64.rpm
+    state: present
+    disable_gpg_check: true
+
+- name: Ensure Grafana is started and enabled
+  ansible.builtin.service:
+    name: grafana-server
+    state: started
+    enabled: true
+
+- name: update grafana password
+  ansible.builtin.command: |
+    grafana cli admin reset-admin-password 1234abcd.
+  args:
+    executable: /bin/bash
+
+- name: Add Loki data source to Grafana
+  community.grafana.grafana_datasource:
+    name: "Loki"
+    grafana_url: "http://{{ var_group.loki_node_01_ip_address }}:3000"
+    grafana_user: "admin"
+    grafana_password: "1234abcd."
+    ds_type: "loki"
+    ds_url: "http://{{ var_group.loki_node_01_ip_address }}:3100"
+    access: "proxy"
+    is_default: false
+    state: present

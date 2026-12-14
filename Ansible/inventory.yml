@@ -1,11 +1,9 @@
 all:
   children:
-    haproxy:
+    loki:
       hosts:
-        HAPRXTEST01:
-          ansible_host: 10.20.10.10
-        HAPRXTEST02:
-          ansible_host: 10.20.10.11
+        LOKITEST01:
+          ansible_host: 10.20.10.13
 
       vars:
         ansible_user: almalinux
