@@ -1,0 +1,5 @@
+var_group:
+  loki_node_01: 10.20.10.13
+  loki_node_01_ip_address: 10.20.10.13
+  lokid_node_01_hostname: LOKITEST01
+  interface_name: eth0

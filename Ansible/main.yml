@@ -1,0 +1,12 @@
+---
+- name: Loki and Grafana Install
+  hosts: all
+  become: true
+
+  vars_files:
+    - group_vars/all.yaml
+    - group_vars/deploy_info.yaml
+
+  roles:
+    - prerequisites_install
+    - loki_grafana_install

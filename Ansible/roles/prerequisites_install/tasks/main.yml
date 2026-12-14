@@ -1,0 +1,64 @@
+---
+# - name: pre-tasks update before deployment
+#  ansible.builtin.dnf:
+#    name: "*"
+#    state: latest
+#    security: true
+
+- name: Import key for epel repo
+  ansible.builtin.rpm_key:
+    state: present
+    key: https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-9
+
+- name: Ensure epel repo present
+  ansible.builtin.dnf:
+    name: https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+    state: present
+  become: true
+
+- name: Install firewalld package
+  ansible.builtin.dnf:
+    name: "firewalld"
+    state: present
+
+- name: Start service firewalld, if not started
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: Allow Loki and Grafana ports in firewalld
+  ansible.posix.firewalld:
+    port: "{{ item.port }}/{{ item.proto }}"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop:
+    - { port: "3100", proto: "tcp" }
+    - { port: "3000", proto: "tcp" }
+
+- name: Set httpd_can_network_connect flag on and keep it persistent across reboots
+  ansible.posix.seboolean:
+    name: httpd_can_network_connect
+    state: true
+    persistent: true
+
+- name: Install policycoreutils package
+  ansible.builtin.dnf:
+    name: "policycoreutils-python-utils"
+    state: present
+
+- name: Install net tools
+  ansible.builtin.dnf:
+    name: net-tools
+    state: present
+
+- name: Install telnet client
+  ansible.builtin.dnf:
+    name: telnet
+    state: present
+
+- name: Install bind utils
+  ansible.builtin.dnf:
+    name: bind-utils
+    state: present
