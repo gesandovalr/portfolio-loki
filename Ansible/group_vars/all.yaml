@@ -1,2 +1,2 @@
-# ansible_python_interpreter: /usr/bin/python3
+ansible_python_interpreter: /usr/bin/python3.9
 allow_world_readable_tmpfiles: true
