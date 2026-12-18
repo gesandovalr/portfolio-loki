@@ -1,0 +1,1259 @@
+{
+  "id": null,
+  "uid": "vector-win-logs-v14-current",
+  "title": "Vector - Windows Event Logs (Dynamic Current Hosts v14)",
+  "tags": [
+    "vector",
+    "windows",
+    "loki"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Total log lines",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Errors",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(error|critical|fatal)$\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#E02F44"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Warnings",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(warning|warn)$\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#F2CC0C"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Informational",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(information|informational|info|verbose|notice)$\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Log volume over time",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" [$__interval]))",
+          "queryType": "range",
+          "instant": false,
+          "range": true,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Windows events"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Windows Event Severity (Information / Warning / Error)",
+      "type": "piechart",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json win_level=\"level\" | __error__=\"\" | win_level=~\"(?i)^(information|informational|info|verbose|notice)$\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Information"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json win_level=\"level\" | __error__=\"\" | win_level=~\"(?i)^(warning|warn)$\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Warning"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "(sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json win_level=\"level\" | __error__=\"\" | win_level=~\"(?i)^(error|critical|fatal)$\" [$__range])) or vector(0))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Error / Critical"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Information"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Warning"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Error / Critical"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E02F44"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "pieType": "donut",
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ],
+          "showLegend": true
+        },
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Errors and warnings over time",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(error|critical|fatal)$\" [$__interval]))",
+          "queryType": "range",
+          "instant": false,
+          "range": true,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Error / Critical"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(warning|warn)$\" [$__interval]))",
+          "queryType": "range",
+          "instant": false,
+          "range": true,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Warning"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Top Windows hosts (normalized)",
+      "type": "table",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "topk(15, sum by (win_host) (count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" [$__range])))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Value( #[A-Z])?|Event Count)$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Event Count"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value #A": "Event Count",
+              "Value": "Event Count",
+              "Value #B": "Event Count",
+              "Time": "Time",
+              "win_host": "Windows Host",
+              "channel": "Windows Channel",
+              "win_event_id": "Event ID",
+              "win_provider": "Event Provider",
+              "source": "Vector Source",
+              "Value #C": "Event Count"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Events by Windows channel",
+      "type": "table",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "topk(15, sum by (channel) (count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_channel!=\"\" [$__range])))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Value( #[A-Z])?|Event Count)$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Event Count"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value #A": "Event Count",
+              "Value": "Event Count",
+              "Value #B": "Event Count",
+              "Time": "Time",
+              "win_host": "Windows Host",
+              "channel": "Windows Channel",
+              "win_event_id": "Event ID",
+              "win_provider": "Event Provider",
+              "source": "Vector Source",
+              "Value #C": "Event Count"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Top Windows Event IDs",
+      "type": "table",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 12,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "topk(15, sum by (win_event_id) (count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_event_id!=\"\" [$__range])))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Value( #[A-Z])?|Event Count)$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Event Count"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value #A": "Event Count",
+              "Value": "Event Count",
+              "Value #B": "Event Count",
+              "Time": "Time",
+              "win_host": "Windows Host",
+              "channel": "Windows Channel",
+              "win_event_id": "Event ID",
+              "win_provider": "Event Provider",
+              "source": "Vector Source",
+              "Value #C": "Event Count"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Top event providers",
+      "type": "table",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "topk(15, sum by (win_provider) (count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_provider!=\"\" [$__range])))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Value( #[A-Z])?|Event Count)$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Event Count"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value #A": "Event Count",
+              "Value": "Event Count",
+              "Value #B": "Event Count",
+              "Time": "Time",
+              "win_host": "Windows Host",
+              "channel": "Windows Channel",
+              "win_event_id": "Event ID",
+              "win_provider": "Event Provider",
+              "source": "Vector Source",
+              "Value #C": "Event Count"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Top Vector sources",
+      "type": "table",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "topk(15, sum by (source) (count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | source!=\"\" [$__range])))",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^(Value( #[A-Z])?|Event Count)$"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Event Count"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value #A": "Event Count",
+              "Value": "Event Count",
+              "Value #B": "Event Count",
+              "Time": "Time",
+              "win_host": "Windows Host",
+              "channel": "Windows Channel",
+              "win_event_id": "Event ID",
+              "win_provider": "Event Provider",
+              "source": "Vector Source",
+              "Value #C": "Event Count"
+            },
+            "indexByName": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Recent Windows Event Logs",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "{collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\"",
+          "queryType": "range",
+          "instant": false,
+          "range": true,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "showCommonLabels": false,
+        "wrapLogMessage": false,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      }
+    },
+    {
+      "id": 14,
+      "title": "Logs per minute",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "60 * sum(rate({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" [5m]))",
+          "queryType": "range",
+          "instant": false,
+          "range": true,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "Overall Windows error rate (%)",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 36,
+        "w": 6,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "100 * (sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(error|critical|fatal)$\" [$__range])) or vector(0)) / ((sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" [$__range])) or vector(0)) + 0.000001)",
+          "queryType": "instant",
+          "instant": true,
+          "range": false,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#E02F44"
+          },
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 16,
+      "title": "Rolling error rate (%) - 5m",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "${DS_LOKI}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 36,
+        "w": 6,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "${DS_LOKI}"
+          },
+          "expr": "100 * ((sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" | win_level=~\"(?i)^(error|critical|fatal)$\" [5m])) or vector(0)) / ((sum(count_over_time({collector=\"vector\",dataset=\"windows_eventlog_current_v1\",win_host=~\"${host:regex}\",channel=~\"${channel:regex}\"} |~ \"${search:raw}\" | json event_computer=\"computer\", win_channel=\"channel\", win_level=\"level\", win_event_id=\"event_id\", win_provider=\"provider_name\", win_source=\"source_type\" | __error__=\"\" [5m])) or vector(0)) + 0.000001))",
+          "queryType": "range",
+          "instant": false,
+          "range": true,
+          "format": "time_series",
+          "editorMode": "code",
+          "maxLines": 5000,
+          "legendFormat": "Error rate (%)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        }
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "__inputs": [
+    {
+      "name": "DS_LOKI",
+      "label": "Loki",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "loki",
+      "pluginName": "Loki"
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "DS_LOKI",
+        "type": "datasource",
+        "query": "loki",
+        "label": "Loki data source",
+        "refresh": 1,
+        "hide": 0
+      },
+      {
+        "name": "host",
+        "label": "Windows host (auto-discovered)",
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "query": {
+          "type": "labelValues",
+          "label": "win_host",
+          "stream": "{collector=\"vector\",dataset=\"windows_eventlog_current_v1\"}",
+          "refId": "LokiVariableQueryEditor-VariableQuery"
+        },
+        "regex": "",
+        "sort": 1,
+        "refresh": 2,
+        "hide": 0,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "options": [],
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "definition": "label_values({collector=\"vector\",dataset=\"windows_eventlog_current_v1\"}, win_host)"
+      },
+      {
+        "name": "channel",
+        "label": "Windows channel",
+        "type": "query",
+        "query": {
+          "type": "labelValues",
+          "label": "channel",
+          "stream": "{collector=\"vector\",dataset=\"windows_eventlog_current_v1\"}",
+          "refId": "LokiVariableQueryEditor-VariableQuery"
+        },
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 0,
+        "datasource": {
+          "type": "loki",
+          "uid": "${DS_LOKI}"
+        },
+        "refresh": 2,
+        "regex": "",
+        "sort": 1,
+        "options": [],
+        "definition": "label_values({collector=\"vector\",dataset=\"windows_eventlog_current_v1\"}, channel)"
+      },
+      {
+        "name": "search",
+        "label": "Search text (regex)",
+        "type": "textbox",
+        "query": ".*",
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "hide": 0
+      }
+    ]
+  },
+  "description": "Windows logs using indexed win_host and channel labels from Vector, dynamic variable discovery."
+}
