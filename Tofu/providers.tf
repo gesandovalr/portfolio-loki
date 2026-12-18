@@ -81,23 +81,18 @@ resource "terraform_data" "run_ansible" {
   provisioner "local-exec" {
     interpreter = ["/bin/bash", "-c"]
 
-    working_dir = "${path.module}/../Ansible"
+  working_dir = "${path.module}/../Ansible"
 
-    command = <<-EOT
-      set -e
+  command = <<-EOT
+    set -e
 
-      echo "Installing Ansible collections..."
+  ansible-galaxy collection install \
+    -r ./requirements.yml \
+    -p ./collections
 
-      ansible-galaxy collection install \
-        -r ./requirements.yml \
-        -p ./collections
-
-      echo "Running Ansible playbook..."
-
-      ANSIBLE_CONFIG=${path.module}/../Ansible/config/ansible.cfg \
-      ansible-playbook \
-        -i ./inventory.yml \
-        ./main.yml
-    EOT
+  ansible-playbook \
+    -i ./inventory.yml \
+    ./main.yml
+  EOT
   }
 }
